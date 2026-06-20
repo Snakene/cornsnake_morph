@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玉米蛇型態圖鑑 ・ Corn Snake Morph Field Guide</title>
+<meta name="description" content="玉米蛇型態與基因圖鑑，中英雙語對照 / A bilingual field guide to corn snake (Pantherophis guttatus) morphs and genetics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+TC:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <p class="eyebrow">PANTHEROPHIS GUTTATUS — 田野圖鑑 / FIELD GUIDE</p>
+    <h1 class="site-title">
+      <span class="zh">玉米蛇型態圖鑑</span>
+      <span class="en">Corn Snake Morph &amp; Genetics Guide</span>
+    </h1>
+    <p class="site-sub">
+      收錄玉米蛇常見基因型態，提供中英文名稱、遺傳模式與基因位點對照。
+      <br class="sub-break">
+      A bilingual reference to common corn snake morphs — names, inheritance patterns, and loci, side by side.
+    </p>
+  </div>
+</header>
+
+<main>
+
+  <section class="legend" aria-labelledby="legend-title">
+    <h2 id="legend-title" class="section-title">
+      <span class="zh">遺傳模式圖例</span><span class="en">Inheritance Key</span>
+    </h2>
+    <ul class="legend-grid" id="legend-grid"><!-- injected by script.js --></ul>
+  </section>
+
+  <section class="controls" aria-label="篩選與搜尋 Filter and search">
+    <div class="search-wrap">
+      <label for="search" class="visually-hidden">搜尋型態名稱 Search morphs</label>
+      <input id="search" type="search" placeholder="搜尋型態名稱… ／ Search by name…" autocomplete="off">
+    </div>
+    <div class="chip-row" id="type-chips" role="group" aria-label="依遺傳模式篩選 Filter by inheritance type"></div>
+    <div class="chip-row chip-row--secondary" id="category-chips" role="group" aria-label="依分類篩選 Filter by category"></div>
+  </section>
+
+  <section class="catalog" aria-labelledby="catalog-title">
+    <div class="catalog-head">
+      <h2 id="catalog-title" class="section-title">
+        <span class="zh">型態目錄</span><span class="en">Morph Catalog</span>
+      </h2>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="grid"><!-- injected by script.js --></div>
+    <p class="empty-state" id="empty-state" hidden>
+      <span class="zh">找不到符合條件的型態。</span><span class="en">No morphs match your filters.</span>
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>
+    <span class="zh">中文譯名採用寵物市場常見慣用名稱，不同店家或地區可能略有差異；本站僅供物種教育與基因對照參考，圖片區域為預留版位，待補上實拍照片。</span>
+  </p>
+  <p class="en">
+    Chinese common names follow widely used pet-trade conventions and may vary by seller or region. This guide is for educational reference only; image areas are reserved placeholders pending real photographs.
+  </p>
+  <p class="credit">Built as a static reference site · <span class="zh">以純靜態網頁建置</span></p>
+</footer>
+
+<!-- 詳細資訊面板 / Detail dialog -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="關閉 Close">×</button>
+    <div class="modal-image" id="modal-image">
+      <span class="zh">圖片待補</span><span class="en">Photo Pending</span>
+    </div>
+    <div class="modal-body">
+      <span class="modal-stamp" id="modal-stamp"></span>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-aka" id="modal-aka"></p>
+      <dl class="modal-meta">
+        <div><dt>Locus / 基因位點</dt><dd id="modal-locus"></dd></div>
+        <div><dt>Genotype / 基因型</dt><dd id="modal-genotype"></dd></div>
+        <div><dt>Inheritance / 遺傳模式</dt><dd id="modal-inheritance"></dd></div>
+      </dl>
+      <p class="modal-desc modal-desc--zh" id="modal-desc-zh"></p>
+      <p class="modal-desc modal-desc--en" id="modal-desc-en"></p>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
